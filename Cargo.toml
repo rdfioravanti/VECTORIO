@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = [".", "crates/core", "crates/render", "crates/audio"]
+
+[package]
+name = "vectorio"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+vectorio-core = { path = "crates/core" }
+
+[workspace.dependencies]
+vectorio-core = { path = "crates/core" }

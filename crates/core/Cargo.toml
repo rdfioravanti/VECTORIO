@@ -1,0 +1,8 @@
+[package]
+name = "vectorio-core"
+version = "0.1.0"
+edition = "2021"
+
+# Deliberately dependency-free: the simulation must stay testable headlessly
+# and free of any rendering or audio coupling.
+[dependencies]
