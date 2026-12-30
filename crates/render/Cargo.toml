@@ -4,4 +4,9 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-vectorio-core = { workspace = true }
+wgpu = "31"
+winit = "0.30"
+bytemuck = { version = "1", features = ["derive"] }
+pollster = "0.4"
+# vectorio-core intentionally not a dependency: the render crate must stay free of
+# simulation types so it can be reused by non-simulation frontends (level editor, etc).

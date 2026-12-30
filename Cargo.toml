@@ -9,6 +9,17 @@ edition = "2021"
 
 [dependencies]
 vectorio-core = { path = "crates/core" }
+vectorio-render = { path = "crates/render" }
+vectorio-audio = { path = "crates/audio" }
+winit = "0.30"
+pollster = "0.4"
+
+# Release builds matter for the GPU render path: shader compilation and per-frame
+# uniform uploads are measurably slower under debug assertions.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
 
 [workspace.dependencies]
 vectorio-core = { path = "crates/core" }

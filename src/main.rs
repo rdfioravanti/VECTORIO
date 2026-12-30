@@ -1,31 +1,36 @@
 //! `vectorio` — binary entry point.
 //!
-//! Increment 1 is headless: this exercises the core simulation with no window,
-//! so the foundation can be verified before any rendering exists.
+//! Increment 2: the polar playfield renders in a window, and the player orbits and
+//! hops between rings. Controls are listed in [`app`].
+//!
+//! Passing `--snapshot <path>` renders one frame headlessly to a PNG and exits without
+//! opening a window — used to verify rendering from a test or CI, where no display exists.
 
-use vectorio_core::{Clock, Grid, GridConfig, Polar, TICK};
+mod app;
+mod snapshot;
 
 fn main() {
-    let config = GridConfig::default();
-    println!("VECTORIO — increment 1 (headless core)");
-    println!("  rings x spokes : {} x {}", config.rings, config.spokes);
-    println!("  hub / outer    : {:.0} / {:.0}", config.hub_radius, config.outer_radius);
-    println!("  ring step      : {:.2}", config.ring_step());
-    println!("  total cells    : {}", Grid::new(config).cell_count());
+    let args: Vec<String> = std::env::args().collect();
 
-    // Demonstrate the fixed-timestep loop and polar motion without a renderer.
-    let grid = Grid::new(config);
-    let mut clock = Clock::new();
-    let mut player = Polar::new(grid.config().ring_radius(1), 0.0);
-    const ORBIT_SPEED: f32 = 1.5; // rad/s
+    if let Some(pos) = args.iter().position(|a| a == "--snapshot") {
+        let path = args
+            .get(pos + 1)
+            .map(|s| s.as_str())
+            .unwrap_or("vectorio_snapshot.png");
 
-    println!("\n  simulating {} ticks at {:.0}Hz...", 180, 1.0 / TICK);
-    for _ in 0..180 {
-        clock.advance(TICK);
-        player = player.rotated(ORBIT_SPEED * TICK);
+        match snapshot::dump_frame(path, 1000, 750) {
+            Ok(()) => eprintln!("wrote {path}"),
+            Err(e) => {
+                eprintln!("snapshot failed: {e}");
+                std::process::exit(1);
+            }
+        }
+        return;
     }
 
-    println!("  after 3s: theta={:.3} radius={:.1}", player.theta, player.radius);
-    println!("  cell    : {:?}", grid.cell_of(player));
-    println!("\nOK — core simulation runs headlessly.");
+    eprintln!("VECTORIO — increment 3");
+    eprintln!("  arrows/WASD : orbit and hop between rings");
+    eprintln!("  space       : fire outward along your spoke");
+    eprintln!("  escape      : quit");
+    app::run();
 }

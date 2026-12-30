@@ -17,11 +17,21 @@
 //! produce the same run.
 
 pub mod clock;
+pub mod enemy;
+pub mod event;
+pub mod game;
 pub mod grid;
 pub mod polar;
+pub mod player;
 pub mod rng;
+pub mod shot;
 
 pub use clock::{Clock, TICK};
+pub use enemy::{Enemy, Spawner};
+pub use event::GameEvent;
+pub use game::GameState;
 pub use grid::{CellId, Grid, GridConfig};
 pub use polar::{angle_delta, normalize_theta, Polar};
+pub use player::{Facing, Player};
 pub use rng::Rng;
+pub use shot::{Shot, SHOT_SPEED};
